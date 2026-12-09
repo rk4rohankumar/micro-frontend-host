@@ -11,7 +11,7 @@ import { RemoteFailed, RemoteLoading, NotFound } from './components/RemoteStates
 // A dark runtime console; emerald marks loaded remotes and the active tab.
 const THEME = { algorithm: theme.darkAlgorithm, token: { colorPrimary: '#34d399', colorBgBase: '#020617' } };
 const HOST_REPO = 'https://github.com/rk4rohankumar/micro-frontend-host';
-const PORTFOLIO = 'https://saturofolio.vercel.app/projects/micro-frontend-platform';
+const PORTFOLIO = 'https://saturofolio.vercel.app/wind/projects/micro-frontend-platform';
 
 function Shell() {
   const navigate = useNavigate();
@@ -24,7 +24,7 @@ function Shell() {
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-50">Micro Frontend Platform</h1>
           <p className="mt-1 text-sm text-slate-400">
             One shell, nine React apps built and deployed on their own, loaded at runtime with
-            Webpack Module Federation. Only the app you open is fetched.
+            Webpack Module Federation. Animals opens first. Hover or focus a tab to prefetch its app.
           </p>
         </div>
         <nav aria-label="Project links" className="flex gap-4 text-sm">
@@ -44,11 +44,15 @@ function Shell() {
         // flushSync opts out of the router's transition so the loading
         // skeleton shows at once instead of the previous app lingering.
         onChange={(k) => navigate(`/${k}`, { flushSync: true })}
-        // Hovering or focusing a tab starts fetching that remote, so the click is instant.
+        onFocus={(event) => {
+          const tab = event.target.closest('[role="tab"]');
+          const remoteKey = tab?.querySelector('[data-remote-key]')?.dataset.remoteKey;
+          if (remoteKey) registry.prefetch(remoteKey);
+        }}
         items={remotes.map((r) => ({
           key: r.key,
           label: (
-            <span onMouseEnter={() => registry.prefetch(r.key)} onFocus={() => registry.prefetch(r.key)}>
+            <span data-remote-key={r.key} onMouseEnter={() => registry.prefetch(r.key)}>
               {r.label}
             </span>
           ),

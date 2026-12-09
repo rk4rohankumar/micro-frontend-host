@@ -125,7 +125,7 @@ export function RemoteViewport({ remoteKey, children }) {
           <span className="truncate">{new URL(remote.url).host}/remoteEntry.js</span>
           <span className="ml-auto">{describe(s)}</span>
           <label className="flex items-center gap-2 font-sans text-slate-300">
-            <Switch size="small" checked={s.outage} onChange={(on) => registry.setOutage(remote.key, on)} />
+            <Switch size="small" aria-label="Simulate outage" checked={s.outage} onChange={(on) => registry.setOutage(remote.key, on)} />
             Simulate outage
           </label>
         </div>

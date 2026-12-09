@@ -1,11 +1,10 @@
 /* global __webpack_init_sharing__, __webpack_share_scopes__ */
 
 // Runtime Module Federation: remotes are NOT declared to webpack. Each one is
-// fetched when first routed to — inject its remoteEntry.js, hand it the host's
+// fetched on navigation or prefetch — inject its remoteEntry.js, hand it the host's
 // share scope (so it reuses the host's React), then ask the container for the
 // exposed module. Declaring remotes statically made webpack download all nine
-// containers during share-scope init and cache a failed one forever; this way
-// only the active app loads and a retry really retries.
+// containers during share-scope init and cache a failed one forever.
 
 const scripts = new Map(); // remoteEntry url -> Promise<void>
 

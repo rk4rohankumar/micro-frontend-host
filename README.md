@@ -2,14 +2,14 @@
 
 A container that loads **nine independently built and deployed React apps at runtime** with Webpack Module Federation. Each child lives in its own repo and its own Vercel project; the host only knows their `remoteEntry.js` URLs.
 
-Live: https://micro-frontend-host-khaki.vercel.app
+[Live demo](https://micro-frontend-host-khaki.vercel.app) · [Case study](https://saturofolio.vercel.app/wind/projects/micro-frontend-platform)
 
 ## What the shell does
 
 - **One route per remote** (`/animals`, `/books`, …). Deep links and reloads land on the right app; the browser back button works.
-- **Loads on demand, at runtime.** Remotes are not declared to webpack. The shell injects a remote's `remoteEntry.js` when you first route to it, hands it the host's share scope and asks the container for the exposed module. Opening the shell no longer downloads nine bundles, and re-pointing a remote is a JSON edit.
+- **Loads on demand, at runtime.** Open `/` to load Animals. Other apps load when you navigate to them or prefetch when you hover or focus their tabs. The shell injects the remote's `remoteEntry.js`, passes it the host's share scope and asks for the exposed module. It also fetches `version.json` from all nine deployments to populate the status strip. Update `src/remotes.json` to point the shell at a different deployment.
 - **Fails in isolation.** Each remote renders inside an error boundary. A dead or slow deployment shows a retry card; the other eight keep working.
-- **Shows its own plumbing.** The status strip reports every remote's host, lifecycle (idle → loading → ready/failed) and load time, measured around the federated import.
+- **Shows its own plumbing.** The status strip reports each remote's deployment version, lifecycle and federated import time. Toggle **Simulate outage** in a remote, then open a different tab to see how the shell isolates the failure. Turn the simulation off to restore the remote.
 - **Shares React as a singleton** so host and remotes run one copy (two copies break hooks).
 
 ## Layout
